@@ -22,7 +22,7 @@ public class UserController {
 
         userRepository.save(newUser);
 
-        return "Successfully saved" + name + " to the database!";
+        return "Successfully saved " + name + " to the database!";
     }
 
     @GetMapping("/users")
