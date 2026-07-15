@@ -14,6 +14,9 @@ import com.jetbrains.gaurav.facebook.clone.repository.PostRepository;
 import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 @RestController
@@ -28,31 +31,24 @@ public class CommentController {
     @Autowired
     private CommentRepository commentRepository;
 
-    @GetMapping("/add-comment")
-    public String addNewComment(@RequestParam String content, @RequestParam Long authorId, @RequestParam Long postId) {
-        User author = userRepository.findById(authorId).orElse(null);
+    @PostMapping("/comments")
+    public Comment addNewComment(@RequestParam Long userId, @RequestParam Long postId, @RequestBody Comment newComment) {
 
-        if(author == null)
+        User commenter = userRepository.findById(userId).orElse(null);
+        
+        Post targetPost = postRepository.findById(postId).orElse(null);
+
+        if(targetPost == null || commenter == null)
         {
-            return "Error! User not found";
+            return null;
         }
 
-
-        Post post = postRepository.findById(postId).orElse(null);
-
-        if(post == null)
-        {
-            return "Error! Post not found";
-        }
+        newComment.setAuthor(commenter);
+        newComment.setPost(targetPost);
+        newComment.setCreatedAt(LocalDateTime.now());
 
 
-        Comment newComment = new Comment(content, LocalDateTime.now(), author, post);
-
-        commentRepository.save(newComment);
-
-        return ("Successfully commented in " + post.getAuthor().getName() + "'s post.");
-
-
+        return commentRepository.save(newComment);
     }
 
     @GetMapping("/comments")
