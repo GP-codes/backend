@@ -7,6 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 
@@ -16,13 +19,11 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
-    @GetMapping("/add-user")
-    public String addNewUser(@RequestParam String name, @RequestParam String email, @RequestParam String password) {
-        User newUser = new User(name, email, password);
-
-        userRepository.save(newUser);
-
-        return "Successfully saved " + name + " to the database!";
+    @PostMapping("/users")
+    public User createNewUser(@RequestBody User newUser) {
+        //TODO: process POST request
+        
+        return userRepository.save(newUser);
     }
 
     @GetMapping("/users")

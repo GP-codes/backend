@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.jetbrains.gaurav.facebook.clone.repository.PostRepository;
 import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
@@ -24,20 +26,20 @@ public class PostController {
     @Autowired
     private UserRepository userRepository;
 
-    @GetMapping("/add-post")
-    public String addNewPost(@RequestParam String content, @RequestParam Long authorId) {
-        User author = userRepository.findById(authorId).orElse(null);
+    @PostMapping("/posts")
+    public Post createNewPost(@RequestParam Long userId, @RequestBody Post newPost)
+    {
+        User author = userRepository.findById(userId).orElse(null);
 
         if(author == null)
         {
-            return "Error: user not found!";
+            return null;
         }
 
-        Post newPost = new Post(author, content, LocalDateTime.now());
+        newPost.setAuthor(author);
+        newPost.setCreatedAt(LocalDateTime.now());
 
-        postRepository.save(newPost);
-
-        return("Successfully posted to " + author.getName() + "'s timeline!");
+        return postRepository.save(newPost);
 
     }
 
