@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 public class PostController {
@@ -57,6 +58,20 @@ public class PostController {
         postRepository.deleteById(postId);
 
         return "Post " + postId + " was successfully deleted.";
+    }
+
+    @PutMapping("posts/{postId}")
+    public Post updatePost(@PathVariable Long postId, @RequestBody Post updatedPostInfo) {
+        Post existingpost = postRepository.findById(postId).orElse(null);
+
+        if (existingpost == null) {
+            return null;
+        }
+
+        existingpost.setContent(updatedPostInfo.getContent());
+
+        return postRepository.save(existingpost);
+
     }
 
 }

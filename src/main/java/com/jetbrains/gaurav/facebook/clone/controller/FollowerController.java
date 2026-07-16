@@ -11,6 +11,7 @@ import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
 import com.jetbrains.gaurav.facebook.clone.model.Follower;
 import com.jetbrains.gaurav.facebook.clone.model.User;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,8 +41,8 @@ public class FollowerController {
         return followerRepository.save(newFollower);
     }
 
-    @GetMapping("/followers")
-    public List<Follower> showAllFollowers(@RequestParam Long userId) {
+    @GetMapping("/followers/{userId}")
+    public List<Follower> showAllFollowers(@PathVariable Long userId) {
         return followerRepository.findByFollowingId(userId);
     }
 
