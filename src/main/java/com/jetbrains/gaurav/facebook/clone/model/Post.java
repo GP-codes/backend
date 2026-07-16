@@ -23,13 +23,11 @@ public class Post {
     @ManyToOne
     private User author;
 
-    public Post()
-    {
+    public Post() {
 
     }
 
-    public Post(User author, String content, LocalDateTime createdAt)
-    {
+    public Post(User author, String content, LocalDateTime createdAt) {
         this.author = author;
         this.content = content;
         this.createdAt = createdAt;
@@ -43,8 +41,6 @@ public class Post {
         return createdAt;
     }
 
-   
-
     public User getAuthor() {
         return author;
     }
@@ -53,7 +49,7 @@ public class Post {
         return id;
     }
 
-     public void setContent(String content) {
+    public void setContent(String content) {
         this.content = content;
     }
 
@@ -68,6 +64,5 @@ public class Post {
     public void setId(Long id) {
         this.id = id;
     }
-    
-    
+
 }

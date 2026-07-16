@@ -10,19 +10,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
-
-
 @RestController
 public class UserController {
-    
+
     @Autowired
     private UserRepository userRepository;
 
     @PostMapping("/users")
     public User createNewUser(@RequestBody User newUser) {
-        //TODO: process POST request
-        
+        // TODO: process POST request
+
         return userRepository.save(newUser);
     }
 
@@ -30,6 +27,5 @@ public class UserController {
     public List<User> showAllUsers() {
         return userRepository.findAll();
     }
-    
-    
+
 }

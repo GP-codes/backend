@@ -9,5 +9,5 @@ import org.springframework.stereotype.Repository;
 public interface FollowerRepository extends JpaRepository<Follower, Long> {
 
     List<Follower> findByFollowingId(Long followingId);
-    
+
 }

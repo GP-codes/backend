@@ -23,15 +23,12 @@ public class Follower {
 
     @ManyToOne
     private User following;
-    
 
-    public Follower()
-    {
+    public Follower() {
 
     }
 
-    public Follower(User follower, User following, LocalDateTime time)
-    {
+    public Follower(User follower, User following, LocalDateTime time) {
         this.follower = follower;
         this.following = following;
         this.followedAt = time;
@@ -68,7 +65,5 @@ public class Follower {
     public void setFollowing(User following) {
         this.following = following;
     }
-
-    
 
 }

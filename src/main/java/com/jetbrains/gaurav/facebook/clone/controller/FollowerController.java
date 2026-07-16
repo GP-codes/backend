@@ -12,7 +12,8 @@ import com.jetbrains.gaurav.facebook.clone.model.Follower;
 import com.jetbrains.gaurav.facebook.clone.model.User;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 public class FollowerController {
@@ -23,28 +24,24 @@ public class FollowerController {
     @Autowired
     UserRepository userRepository;
 
-    @GetMapping("/follow")
-    public String addFollower(@RequestParam Long followerId, @RequestParam Long followingId) {
-
+    @PostMapping("/followers")
+    public Follower createFollowConnection(@RequestParam Long followerId, @RequestParam Long followingId) {
         User follower = userRepository.findById(followerId).orElse(null);
-
         User following = userRepository.findById(followingId).orElse(null);
 
-        if((follower == null) || (following == null))
-        {
-            return "Sorry, user could not be found!";
+        if (follower == null || following == null) {
+            return null;
         }
 
-        Follower newFollower = new Follower(follower, following, LocalDateTime.now());
+        Follower newFollower = new Follower();
+        newFollower.setFollower(follower);
+        newFollower.setFollowing(following);
 
-        followerRepository.save(newFollower);
-
-        return(newFollower.getFollower().getName() + " started following " + newFollower.getFollowing().getName() + "!");
+        return followerRepository.save(newFollower);
     }
-    
+
     @GetMapping("/followers")
-    public List<Follower> showAllFollowers(@RequestParam Long userId) 
-    {
+    public List<Follower> showAllFollowers(@RequestParam Long userId) {
         return followerRepository.findByFollowingId(userId);
     }
 

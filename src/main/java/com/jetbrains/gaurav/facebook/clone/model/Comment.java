@@ -16,7 +16,7 @@ public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     private String content;
     private LocalDateTime createdAt;
 
@@ -26,13 +26,11 @@ public class Comment {
     @ManyToOne
     private Post post;
 
-    public Comment()
-    {
+    public Comment() {
 
     }
 
-    public Comment(String content, LocalDateTime createdAt, User author, Post post)
-    {
+    public Comment(String content, LocalDateTime createdAt, User author, Post post) {
         this.content = content;
         this.createdAt = createdAt;
         this.author = author;
@@ -78,5 +76,5 @@ public class Comment {
     public void setPost(Post post) {
         this.post = post;
     }
-    
+
 }

@@ -17,11 +17,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
-
 @RestController
 public class CommentController {
-    
+
     @Autowired
     private PostRepository postRepository;
 
@@ -32,14 +30,14 @@ public class CommentController {
     private CommentRepository commentRepository;
 
     @PostMapping("/comments")
-    public Comment addNewComment(@RequestParam Long userId, @RequestParam Long postId, @RequestBody Comment newComment) {
+    public Comment addNewComment(@RequestParam Long userId, @RequestParam Long postId,
+            @RequestBody Comment newComment) {
 
         User commenter = userRepository.findById(userId).orElse(null);
-        
+
         Post targetPost = postRepository.findById(postId).orElse(null);
 
-        if(targetPost == null || commenter == null)
-        {
+        if (targetPost == null || commenter == null) {
             return null;
         }
 
@@ -47,17 +45,12 @@ public class CommentController {
         newComment.setPost(targetPost);
         newComment.setCreatedAt(LocalDateTime.now());
 
-
         return commentRepository.save(newComment);
     }
 
     @GetMapping("/comments")
-    public List<Comment> showAllComments()
-    {
+    public List<Comment> showAllComments() {
         return commentRepository.findAll();
     }
-    
+
 }
-    
-
-

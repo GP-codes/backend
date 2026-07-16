@@ -12,4 +12,3 @@ public class HelloController {
         return "Hello Coppin State! My Facebook Clone backend is officially alive!";
     }
 }
-
