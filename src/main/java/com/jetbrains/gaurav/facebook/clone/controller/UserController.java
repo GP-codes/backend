@@ -3,6 +3,9 @@ package com.jetbrains.gaurav.facebook.clone.controller;
 import java.util.List;
 import com.jetbrains.gaurav.facebook.clone.model.User;
 import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
+
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +20,7 @@ public class UserController {
     private UserRepository userRepository;
 
     @PostMapping("/users")
-    public User createNewUser(@RequestBody User newUser) {
+    public User createNewUser(@Valid @RequestBody User newUser) {
         // TODO: process POST request
 
         return userRepository.save(newUser);
