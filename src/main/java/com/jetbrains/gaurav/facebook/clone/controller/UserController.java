@@ -1,8 +1,10 @@
 package com.jetbrains.gaurav.facebook.clone.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import com.jetbrains.gaurav.facebook.clone.model.User;
 import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
+import com.jetbrains.gaurav.facebook.clone.dto.userDTO;
 
 import jakarta.validation.Valid;
 
@@ -27,8 +29,22 @@ public class UserController {
     }
 
     @GetMapping("/users")
-    public List<User> showAllUsers() {
-        return userRepository.findAll();
+    public List<userDTO> showAllUsers() {
+        List<User> rawUsers = userRepository.findAll();
+
+        List<userDTO> safeusers = new ArrayList<>();
+
+        for (User user : rawUsers) {
+            userDTO safebox = new userDTO();
+
+            safebox.setId(user.getId());
+            safebox.setEmail(user.getEmail());
+            safebox.setName(user.getName());
+
+            safeusers.add(safebox);
+        }
+
+        return safeusers;
     }
 
 }

@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.jetbrains.gaurav.facebook.clone.repository.PostRepository;
 import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,7 +32,7 @@ public class PostController {
     private UserRepository userRepository;
 
     @PostMapping("/posts")
-    public Post createNewPost(@RequestParam Long userId, @RequestBody Post newPost) {
+    public Post createNewPost(@RequestParam Long userId, @Valid @RequestBody Post newPost) {
         User author = userRepository.findById(userId).orElse(null);
 
         if (author == null) {
