@@ -1,16 +1,19 @@
 package com.jetbrains.gaurav.facebook.clone.controller;
 
 import java.time.LocalDateTime;
-
+import java.util.ArrayList;
 import java.util.List;
 
 import com.jetbrains.gaurav.facebook.clone.model.User;
+import com.jetbrains.gaurav.facebook.clone.dto.postDTO;
+import com.jetbrains.gaurav.facebook.clone.dto.userDTO;
 import com.jetbrains.gaurav.facebook.clone.model.Post;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jetbrains.gaurav.facebook.clone.repository.PostRepository;
 import com.jetbrains.gaurav.facebook.clone.repository.UserRepository;
+import com.jetbrains.gaurav.facebook.clone.dto.postDTO;
 
 import jakarta.validation.Valid;
 
@@ -47,8 +50,20 @@ public class PostController {
     }
 
     @GetMapping("/posts")
-    public List<Post> showAllPosts() {
-        return postRepository.findAll();
+    public List<postDTO> showAllPosts() {
+        List<Post> rawPosts = postRepository.findAll();
+
+        List<postDTO> safePosts = new ArrayList<>();
+
+        for(Post post : rawPosts){
+            User rawUser = post.getAuthor();
+            userDTO safeAuthor = new userDTO(rawUser.getId(), rawUser.getName(), rawUser.getEmail());
+            postDTO safebox = new postDTO(post.getId(), post.getContent(), post.getCreatedAt(), safeAuthor);
+            safePosts.add(safebox);
+
+        }
+
+        return safePosts;
     }
 
     @DeleteMapping("/posts/{postId}")

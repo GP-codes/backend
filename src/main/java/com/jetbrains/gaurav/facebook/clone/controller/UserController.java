@@ -35,12 +35,7 @@ public class UserController {
         List<userDTO> safeusers = new ArrayList<>();
 
         for (User user : rawUsers) {
-            userDTO safebox = new userDTO();
-
-            safebox.setId(user.getId());
-            safebox.setEmail(user.getEmail());
-            safebox.setName(user.getName());
-
+            userDTO safebox = new userDTO(user.getId(), user.getName(), user.getEmail());
             safeusers.add(safebox);
         }
 
